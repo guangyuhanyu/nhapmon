@@ -683,14 +683,15 @@ matchMedia('(max-width:760px)').addEventListener('change',()=>mode(store('pa-mod
 <script>/* Mở bài khi mạng yếu (sw.js ở trang gốc) */
 (function(){try{if(!('serviceWorker' in navigator))return;if(location.protocol!=='https:'&&location.hostname!=='localhost')return;var dk=function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};if(document.readyState==='complete')dk();else addEventListener('load',dk)}catch(e){}})();</script>
 <!-- nút tắt/mở tiếng: Thầy tắt khi tự đọc trên lớp, học viên bật lại để nghe (nhớ theo từng máy) -->
-<style>#gy-tieng{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid #c8a33a;background:#fffdf6;color:#5e1f0b;font:600 14px 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);cursor:pointer}
-#gy-tieng.tat{background:#425961;color:#fff;border-color:#425961}
+<style>#gy-tieng{position:fixed;left:14px;top:72px;z-index:9999;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(174,140,70,.55);background:rgba(255,253,246,.85);color:#8a6a2e;cursor:pointer;opacity:.75;transition:opacity .2s}#gy-tieng:hover{opacity:1}
+#gy-tieng.tat{color:#b0a58a}#gy-tieng.o-bar{position:static;width:32px;height:32px;margin:0 4px 0 2px;flex:0 0 auto;align-self:center}
 @media print{#gy-tieng{display:none}}</style>
 <button id="gy-tieng" type="button" title="Tắt / mở tiếng (phím M)"></button>
 <script>(function(){
   var K='gy-nhapmon-tat-tieng', tat=false; try{tat=localStorage.getItem(K)==='1'}catch(e){}
   var b=document.getElementById('gy-tieng');
-  function ap(){ b.classList.toggle('tat',tat); b.innerHTML=tat?'🔇 Đã tắt tiếng':'🔊 Đang mở tiếng';
+  var br=document.querySelector('header.bar .brand'); if(br){ br.after(b); b.classList.add('o-bar'); }
+  function ap(){ b.classList.toggle('tat',tat); b.innerHTML=tat?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>'; b.title=(tat?'Đang tắt tiếng':'Đang mở tiếng')+' · bấm để đổi (phím M)';
     document.querySelectorAll('audio,video').forEach(function(m){m.muted=tat}); }
   var goc=HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play=function(){ this.muted=tat; return goc.apply(this,arguments); };
