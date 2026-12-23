@@ -576,5 +576,7 @@ matchMedia('(max-width:760px)').addEventListener('change',()=>mode(store('pa-mod
   if(!html.classList.contains('present')&&k>=0) requestAnimationFrame(()=>slides[k].s.scrollIntoView({block:'start'})); })();
 </script>
 
+<script>/* Mở bài khi mạng yếu (sw.js ở trang gốc) */
+(function(){try{if(!('serviceWorker' in navigator))return;if(location.protocol!=='https:'&&location.hostname!=='localhost')return;var dk=function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};if(document.readyState==='complete')dk();else addEventListener('load',dk)}catch(e){}})();</script>
 </body>
 </html>
