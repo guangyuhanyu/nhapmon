@@ -686,7 +686,7 @@ matchMedia('(max-width:760px)').addEventListener('change',()=>mode(store('pa-mod
 <style>#gy-tieng{position:fixed;left:14px;top:72px;z-index:9999;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(174,140,70,.55);background:rgba(255,253,246,.85);color:#8a6a2e;cursor:pointer;opacity:.75;transition:opacity .2s}#gy-tieng:hover{opacity:1}
 #gy-tieng.tat{color:#b0a58a}#gy-tieng.o-bar{position:static;width:32px;height:32px;margin:0 4px 0 2px;flex:0 0 auto;align-self:center}
 @media print{#gy-tieng{display:none}}</style>
-<button id="gy-tieng" type="button" title="Tắt / mở tiếng (phím M)"></button>
+<button id="gy-tieng" type="button" title="Tắt / mở tiếng"></button>
 <script>(function(){
   var K='gy-nhapmon-tat-tieng', tat=false; try{tat=localStorage.getItem(K)==='1'}catch(e){}
   var b=document.getElementById('gy-tieng');
@@ -698,10 +698,11 @@ matchMedia('(max-width:760px)').addEventListener('change',()=>mode(store('pa-mod
   if(window.speechSynthesis){ var s=speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak=function(u){ if(tat){ try{u.volume=0}catch(e){} } return s(u); }; }
   function doi(){ tat=!tat; try{localStorage.setItem(K,tat?'1':'0')}catch(e){} ap(); }
   b.addEventListener('click',doi);
-  document.addEventListener('keydown',function(e){ if((e.key==='m'||e.key==='M')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')&&!(e.target||{}).isContentEditable){ doi(); } });
+  document.addEventListener('keydown',function(e){ if((e.key==='m'||e.key==='M')&&!document.getElementById('gyBar')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')&&!(e.target||{}).isContentEditable){ doi(); } });
   ap();
 })();</script>
 <script src="/tai-nguyen/js/gy-thay.js?v=1" defer></script>
-<script src="/tai-nguyen/js/gy-ghi.js?v=1" defer></script>
+<!-- GY-TOOLS loader v1 · công cụ giáo viên dùng chung (chỉ tải trên máy đã bật ?gv=1) -->
+<script>(function(){try{var q=location.search.match(/[?&]gv=([01])/);if(q)localStorage.setItem('gy-teacher',q[1]);if(localStorage.getItem('gy-teacher')!=='1')return;}catch(e){return;}var s=document.createElement('script');s.src='https://guangyuhanyu.github.io/gy-tools.js?t='+Math.floor(Date.now()/6e5);(document.head||document.documentElement).appendChild(s);})();</script>
 </body>
 </html>
